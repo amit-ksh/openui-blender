@@ -29,9 +29,9 @@ This entry is the Blender face of one design that is checked against the same of
 
 Needs Blender **4.2 LTS or newer**.
 
-1. Download `openui_blender-0.1.0.zip` from the repo's Releases page (or build it: `bash blender/tools/package.sh`, output in `dist/`). The zip has `blender_manifest.toml` and `__init__.py` at its root, which is what Blender expects.
+1. Download `openui_blender-0.1.1.zip` from the repo's Releases page (or build it: `bash blender/tools/package.sh`, output in `dist/`). The zip has `blender_manifest.toml` and `__init__.py` at its root, which is what Blender expects.
 2. In Blender: **Edit > Preferences > Get Extensions**, open the drop-down arrow at the top right, choose **Install from Disk...** and pick the zip. Accept the network-permission note (it is only used when you turn Offline mode off).
-   Command-line alternative: `blender --command extension install-file -r user_default --enable openui_blender-0.1.0.zip`
+   Command-line alternative: `blender --command extension install-file -r user_default --enable openui_blender-0.1.1.zip`
 3. In the 3D Viewport press **N**, open the **OpenUI** tab.
 
 **Offline mode is on by default**: it replays recorded streams, so no API key and no network are needed.

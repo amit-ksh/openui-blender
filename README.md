@@ -13,7 +13,7 @@ Built for the Burn The Chat buildathon, Renderer track.
 
 ## Install
 
-Blender 4.2 LTS or newer: **Edit > Preferences > Get Extensions > Install from Disk...** and pick `openui_blender-0.1.0.zip`, then press **N** in the 3D Viewport and open the **OpenUI** tab.
+Blender 4.2 LTS or newer: **Edit > Preferences > Get Extensions > Install from Disk...** and pick `openui_blender-0.1.1.zip`, then press **N** in the 3D Viewport and open the **OpenUI** tab.
 
 The entry has an offline mode (recorded streams, no key, no network) so you can try it straight after installing, and live presets for OpenAI-compatible endpoints (Nebius DeepSeek V4.1 Flash is the default preset).
 
