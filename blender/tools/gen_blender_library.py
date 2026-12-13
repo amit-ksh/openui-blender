@@ -15,6 +15,10 @@ UPSTREAM = REPO / "godot/addons/openui/libraries/upstream/openui-react-ui.spec.j
 GODOT_LIB = REPO / "godot/addons/openui/libraries/openui-godot.library.json"
 OUT = REPO / "blender/openui_blender/libraries/openui-blender.library.json"
 
+if not UPSTREAM.exists() or not GODOT_LIB.exists():
+    raise SystemExit("needs the godot/ folder of the monorepo (https://github.com/amit-ksh/openui-connector); "
+                     "the generated library is committed, so nothing to do here")
+
 KEEP = """Stack Card CardHeader TextContent Callout Separator Table Col Form FormControl Label
 Input TextArea Select SelectItem Slider CheckBoxGroup CheckBoxItem RadioGroup RadioItem SwitchGroup
 SwitchItem Button Buttons Tabs TabItem Accordion AccordionItem Tag TagBlock BarChart LineChart

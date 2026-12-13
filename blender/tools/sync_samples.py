@@ -16,6 +16,8 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 GODOT = REPO / "godot/addons/openui/samples"
 OUT = REPO / "blender/openui_blender/samples"
+if not GODOT.exists():  # stand-alone repo: the shared samples are already committed in OUT
+    GODOT = OUT
 SHARED = ["dashboard", "shop", "tuning_panel"]
 OWN = ["object_tuning", "object_tuning_reset", "modifier_lab"]
 

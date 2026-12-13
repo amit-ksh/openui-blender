@@ -1,4 +1,4 @@
-"""Golden test for the prompt builder: byte-exact against godot/tests/golden/*
+"""Golden test for the prompt builder: byte-exact against blender/tests/golden/*
 (which were produced by lang-core's generateSystemPrompt).
 
     python blender/tests/run_prompt.py
@@ -31,11 +31,11 @@ def _first_diff(got: str, want: str) -> str:
 
 
 def main() -> None:
-    golden = os.path.join(REPO, "godot", "tests", "golden")
+    golden = os.path.join(REPO, "blender", "tests", "golden")
     fixtures = os.path.join(REPO, "spec-fixtures", "1.0")
     cases = [("library", jsonutil.load_file(os.path.join(fixtures, "library.json")), {},
               os.path.join(golden, "prompt_library.txt"))]
-    up = os.path.join(REPO, "godot", "addons", "openui", "libraries", "upstream", "openui-react-ui.spec.json")
+    up = os.path.join(golden, "openui-react-ui.spec.json")
     cases.append(("react_ui", jsonutil.load_file(up), {}, os.path.join(golden, "prompt_react_ui.txt")))
     for f in sorted(os.listdir(golden)):
         if f.endswith(".case.json"):

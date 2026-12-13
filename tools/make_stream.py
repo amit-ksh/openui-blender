@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn an OpenUI Lang program into a recorded stream the offline replay client plays.
 
-    python tools/make_stream.py godot/demo/shop/shop.oui godot/demo/shop/shop.stream.json
+    python tools/make_stream.py blender/openui_blender/samples/dashboard.oui blender/openui_blender/samples/dashboard.stream.json
 
 Output is [{"t": ms, "text": "..."}]: 2-8 character pieces, 15-40 ms apart, like a model
 streaming tokens. A fixed seed keeps the file reproducible.

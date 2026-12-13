@@ -12,7 +12,7 @@
 
 > Unofficial. Not affiliated with Thesys. The Python core ports the logic of the MIT-licensed [OpenUI](https://github.com/thesysdev/openui) language runtime. See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-Burn The Chat buildathon, Renderer track, entry 2 of 3. Same core design, three native hosts: [Godot](../godot/README.md), [Blender](../blender/) (this one), [PowerShell / WPF](../powershell/README.md). Overview: [root README](../README.md). User guide for all three: [docs/guide.html](../docs/guide.html).
+Burn The Chat buildathon, Renderer track. Same core design as its sibling renderers: [Godot](https://github.com/amit-ksh/openui-godot), [PowerShell / WPF](https://github.com/amit-ksh/openui-powershell). Overview: [root README](../README.md). User guide: [hosted guide](https://amit-ksh.github.io/openui-connector/guide.html).
 
 ## What is different here
 
@@ -29,7 +29,7 @@ This entry is the Blender face of one design that is checked against the same of
 
 Needs Blender **4.2 LTS or newer**.
 
-1. Download `openui_blender-0.1.0.zip` from the repo's Releases page (or build it: `bash tools/package_all.sh`, output in `dist/`). The zip has `blender_manifest.toml` and `__init__.py` at its root, which is what Blender expects.
+1. Download `openui_blender-0.1.0.zip` from the repo's Releases page (or build it: `bash blender/tools/package.sh`, output in `dist/`). The zip has `blender_manifest.toml` and `__init__.py` at its root, which is what Blender expects.
 2. In Blender: **Edit > Preferences > Get Extensions**, open the drop-down arrow at the top right, choose **Install from Disk...** and pick the zip. Accept the network-permission note (it is only used when you turn Offline mode off).
    Command-line alternative: `blender --command extension install-file -r user_default --enable openui_blender-0.1.0.zip`
 3. In the 3D Viewport press **N**, open the **OpenUI** tab.

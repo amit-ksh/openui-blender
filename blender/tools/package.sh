@@ -5,8 +5,8 @@
 #
 # Uses `blender --command extension build` (validates the manifest) when Blender is found
 # (set BLENDER to override), else a reproducible python zipfile fallback with the same layout:
-# blender_manifest.toml and __init__.py at the archive root. Samples are synced from the
-# Godot project first, so both hosts ship the same recordings.
+# blender_manifest.toml and __init__.py at the archive root. Samples are synced (and
+# their recordings checked) first; when a godot/ folder is present they come from it.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$here/../.." && pwd)"
@@ -17,7 +17,10 @@ for c in python3 python; do
 done
 [ -n "$PY" ] || { echo "Python 3 is required" >&2; exit 1; }
 
-"$PY" "$here/gen_blender_library.py" >/dev/null
+# The library generator and the Godot sample sync only apply in the monorepo; here the generated files are committed.
+if [ -d "$ROOT/godot" ]; then
+  "$PY" "$here/gen_blender_library.py" >/dev/null
+fi
 "$PY" "$here/sync_samples.py" >/dev/null
 
 VERSION="$("$PY" -c 'import re,sys; print(re.search(r"^version\s*=\s*\"([^\"]+)\"", open(sys.argv[1]).read(), re.M).group(1))' "$SRC/blender_manifest.toml")"
